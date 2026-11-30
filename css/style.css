@@ -1,0 +1,62 @@
+body {
+  font-family: 'Varela Round', sans-serif;
+}
+.WebSite-Header {
+  background: #5aa469;
+  color: white;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.WebSite-Header h1 {
+  margin: 0;
+  font-size: 34px;
+}
+
+.WebSite-Header nav {
+  display: flex;
+  gap: 16px;
+}
+
+.WebSite-Header a {
+  color: white;
+  text-decoration: none;
+  font-size: 20px;
+  padding: 10px;
+  border-radius: 50px;
+  transition: 0.5s;
+}
+
+.WebSite-Header a:hover {
+    background-color: white;
+    color: gray;
+    transition: 0.7s;
+}
+main {
+    padding: 20px;
+}
+section {
+    background-color: white;
+    border-radius: 30px;
+    border: 1px solid rgb(197, 197, 197);
+    padding: 40px;
+}
+.kpi-dashboard {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+.card {
+    background-color: #dfffe5;
+    width: auto;
+    flex: 1;
+    padding-right: 20px;
+    padding-left: 20px;
+    font-size: 25px;
+    border-radius: 30px;
+}
+.big {
+    font-weight: bolder;
+}
