@@ -24,6 +24,7 @@
 
 <main>
     <dialog id="dialog-ajouter" class="dialog-ajouter">
+        <span class="error_ajout" id="error_ajout">Veuiller saisir tout les champs</span>
   <h1 id="titre-dialog">Enregistrement d'une nouvelle valeur</h1>
 
   <form id="plant-form" class="plant-form">
@@ -56,25 +57,21 @@
         <option>Lumière indirecte</option>
         <option>Ombre</option>
       </select>
-      <span id="exposition-error" class="error"></span>
     </div>
 
     <div class="field">
       <label for="quantity">Quantité</label>
       <input id="quantity" type="text"/>
-      <span id="quantity-error" class="error"></span>
     </div>
 
     <div class="field">
       <label for="price">Prix (DH)</label>
       <input id="price" type="text"/>
-      <span id="price-error" class="error"></span>
     </div>
 
     <div class="field">
       <label for="image">URL de l'image</label>
       <input id="image" type="text"/>
-      <span id="image-error" class="error"></span>
     </div>
 
     <div class="form-actions">

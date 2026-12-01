@@ -74,9 +74,6 @@ section {
     display: flex;
     flex-direction: column;
 }
-.field input {
-    width: 100px;
-}
 
 .toolbar label {
     font-weight: bold;
@@ -211,6 +208,7 @@ section {
 }
 
 .form-actions {
+  grid-column: 1 / -1;
   display: flex;
   justify-content: flex-end;
   gap: 8px;
@@ -267,4 +265,12 @@ section {
     background-color: white;
     color: #5aa469;
     border: 1px solid#5aa469 ;
+}
+.error_ajout {
+    border: 1px solid red;
+    padding: 10px;
+    border-radius: 50px;
+    display: flex;
+    justify-content: center;
+    visibility: hidden;
 }

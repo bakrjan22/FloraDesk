@@ -1,29 +1,53 @@
 import { plants } from "./state.js";
 
 export const referance = document.getElementById("Références");
-export const quantity = document.getElementById("Quantité");
 export const valeur = document.getElementById("Valeur");
 export const card_container = document.getElementById("card-container");
 export const dialog_ajouter = document.getElementById("dialog-ajouter");
 export const ajoute_plants = document.getElementById("ajoute_plants");
 export const dialog_annuler = document.getElementById("annuler");
+export const quantity = document.getElementById("Quantité");
+
+
+//form
+export const ajoute_name = document.getElementById("name");
+export const category = document.getElementById("category");
+export const exposition = document.getElementById("exposition");
+export const quantity_form = document.getElementById("quantity");
+export const price = document.getElementById("price");
+export const image = document.getElementById("image");
+export const enregistrer = document.getElementById("enregistrer");
+export const error_ajout = document.getElementById("error_ajout");
+
+export function clear_inputs(){
+    ajoute_name.value = "";
+    category.value = "";
+    exposition.value = "";
+    quantity_form.value = "";
+    price.value = "";
+    image.value = "";
+}
+export function set_error_ajout(error){
+    error_ajout.style.visibility = "visible";
+    error_ajout.textContent = error;
+}
 
 export async function update_dashboard() {
     let ref = 0;
-    let totale = 0;
+    const total = plants.reduce((sum, plant) => sum + plant.price * plant.quantity, 0);
+    let q = 0;
     for(let i = 0; i < plants.length;i++){
-        if(plants[i].quantity > 5){
-            console.log(1);
-            
+        if(plants[i].quantity > 0){
             ref++;
         }
-        totale += plants[i].price;
+        q += plants[i].quantity;
     }
+    
     referance.textContent = ref;
     quantity.textContent = plants.length;
-    valeur.textContent = totale + " DH";
+    valeur.textContent = total + " DH";
 }
-export async function afficher_plants(plants) {
+export async function afficher_plants(plants){
     card_container.textContent = "";
 
     plants.forEach(plant => {
