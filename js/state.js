@@ -2,6 +2,11 @@ import { quantity, referance, valeur } from "./ui.js";
 
 export let plants = [];
 
+export let config_filtre = {
+    recherche:"",
+    category:"",
+    trie_par:"",
+};
 //Function qui modifie les etats
 
 export async function get_plants() {

@@ -23,6 +23,67 @@
 </header>
 
 <main>
+    <dialog id="dialog-ajouter" class="dialog-ajouter">
+  <h1 id="titre-dialog">Enregistrement d'une nouvelle valeur</h1>
+
+  <form id="plant-form" class="plant-form">
+
+    <div class="field">
+      <label for="name">Nom</label>
+      <input id="name" type="text"/>
+      <span id="name-error" class="error"></span>
+    </div>
+
+    <div class="field">
+      <label for="category">Catégorie</label>
+      <select id="category">
+        <option value="">Choisir...</option>
+        <option>Aromatique</option>
+        <option>Plante d'intérieur</option>
+        <option>Arbre fruitier</option>
+        <option>Succulente</option>
+        <option>Plante ornementale</option>
+      </select>
+      <span id="category-error" class="error"></span>
+    </div>
+
+    <div class="field">
+      <label for="exposition">Exposition</label>
+      <select id="exposition">
+        <option value="">Choisir...</option>
+        <option>Plein soleil</option>
+        <option>Mi-ombre</option>
+        <option>Lumière indirecte</option>
+        <option>Ombre</option>
+      </select>
+      <span id="exposition-error" class="error"></span>
+    </div>
+
+    <div class="field">
+      <label for="quantity">Quantité</label>
+      <input id="quantity" type="text"/>
+      <span id="quantity-error" class="error"></span>
+    </div>
+
+    <div class="field">
+      <label for="price">Prix (DH)</label>
+      <input id="price" type="text"/>
+      <span id="price-error" class="error"></span>
+    </div>
+
+    <div class="field">
+      <label for="image">URL de l'image</label>
+      <input id="image" type="text"/>
+      <span id="image-error" class="error"></span>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" id="annuler" class="btn-cancel">Annuler</button>
+      <button type="submit" class="btn-save" id="enregistrer">Enregistrer</button>
+    </div>
+
+  </form>
+</dialog>
     <section>
         <h2>Tableau de bord</h2>
         <div class="kpi-dashboard">
@@ -34,7 +95,7 @@
     <section>
         <div class="top-inventair">
             <h2>Inventaire</h2>
-            <button>+ Ajouter une plante</button>
+            <button id="ajoute_plants">+ Ajouter une plante</button>
         </div>
         <div class="toolbar" role="search">
       <div class="field">
@@ -66,13 +127,10 @@
     </div>
 
     <div class="card-container" id="card-container">
- 
 
-  
-</div>
+    </div>
 
     </section>
-
 
 
 </main>

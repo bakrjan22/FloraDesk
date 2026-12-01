@@ -4,6 +4,9 @@ export const referance = document.getElementById("Références");
 export const quantity = document.getElementById("Quantité");
 export const valeur = document.getElementById("Valeur");
 export const card_container = document.getElementById("card-container");
+export const dialog_ajouter = document.getElementById("dialog-ajouter");
+export const ajoute_plants = document.getElementById("ajoute_plants");
+export const dialog_annuler = document.getElementById("annuler");
 
 export async function update_dashboard() {
     let ref = 0;
@@ -20,8 +23,6 @@ export async function update_dashboard() {
     quantity.textContent = plants.length;
     valeur.textContent = totale + " DH";
 }
-
-
 export async function afficher_plants(plants) {
     card_container.textContent = "";
 
