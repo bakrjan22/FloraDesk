@@ -1,0 +1,70 @@
+@media (min-width: 768px) {
+  .toolbar {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+}
+
+@media (max-width: 1200px) {
+  .card-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 900px) {
+  .card-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  section {
+    padding: 28px;
+  }
+}
+@media (max-width: 600px) {
+  .WebSite-Header {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .WebSite-Header h1 {
+    font-size: 28px;
+  }
+  .WebSite-Header nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .WebSite-Header a {
+    font-size: 16px;
+  }
+
+  main {
+    padding: 12px;
+  }
+  section {
+    padding: 18px;
+    border-radius: 20px;
+  }
+
+  .kpi-dashboard {
+    flex-direction: column;
+  }
+  .card {
+    font-size: 20px;
+    padding: 10px 20px;
+  }
+
+  .card-container {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .card-plantes {
+    grid-template-columns: 1fr 35%;
+  }
+}
+@media (max-width: 400px) {
+  .button-cards-plantes {
+    flex-direction: column;
+  }
+}
+@media (min-width: 768px) {
+  .toolbar {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+}
