@@ -1,4 +1,4 @@
-import { plants } from "./state.js";
+import { config_filtre, plants } from "./state.js";
 
 export const referance = document.getElementById("Références");
 export const valeur = document.getElementById("Valeur");
@@ -23,7 +23,22 @@ export const dialog_validation = document.getElementById("dialog-validation");
 export const ok_button = document.getElementById("ok");
 export const non_button = document.getElementById("non")
 
+//Recherche event listener
+const search = document.getElementById("search");
+const filter_category = document.getElementById("filter-category");
+const sort = document.getElementById("sort");
+
+search.addEventListener('keyup',() => {
+    config_filtre.fill_recherche(search.value);
+})
+filter_category.addEventListener("change",() => {
+    config_filtre.fill_category(filter_category.value);
+})
+sort.addEventListener("change",() => {
+    config_filtre.fill_trie_par(sort.value);
+})
 let action_en_attente = null;
+
 
 
 export function clear_inputs(){
@@ -71,7 +86,8 @@ export async function update_dashboard() {
 }
 export async function afficher_plants(plants){
     card_container.textContent = "";
-
+    //ajoute du systeme de trie ici via config,
+    
     plants.forEach(plant => {
         const card_plants = document.createElement("article");
         card_plants.className = "card-plantes";
