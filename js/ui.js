@@ -102,7 +102,7 @@ export async function afficher_plants(plants){
         icon_sup.style.color = "#e5534b";
         btn_supprimer.appendChild(icon_sup);
 
-        btn_supprimer.id = plant.id;
+        btn_supprimer.id = plant.id+"sup";
 
         boutons.append(btn_modifier, btn_supprimer);
         card_info.append(boutons);

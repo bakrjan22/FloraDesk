@@ -1,4 +1,4 @@
-import { ajoute, ecoute_evenement_modification, modification } from "./manipulation.js";
+import { ajoute, ecoute_evenement_modification, ecoute_evenement_suppression, modification } from "./manipulation.js";
 import { etat_du_dialog, get_plants, plants, set_etat_du_dialog } from "./state.js";
 import { afficher_plants, ajoute_plants, clear_inputs, dialog_ajouter, dialog_annuler, enregistrer, set_error_ajout, update_dashboard } from "./ui.js";
 import { ajoute_value_check } from "./validation.js";
@@ -10,6 +10,7 @@ async function start() {
     await update_dashboard();
     await afficher_plants(plants);
     ecoute_evenement_modification();
+    ecoute_evenement_suppression();
     console.log(plants);
     
 }
@@ -29,6 +30,7 @@ dialog_annuler.addEventListener("click",() => {
     error_ajout.style.visibility = "hidden";
     dialog_ajouter.close();
     set_etat_du_dialog("En Ajout");
+    clear_inputs();
 });
 enregistrer.addEventListener("click",(e) => {
     e.preventDefault();
@@ -43,13 +45,14 @@ enregistrer.addEventListener("click",(e) => {
                 afficher_plants(plants);
                 update_dashboard();
                 ecoute_evenement_modification();
-                //dialog_ajouter.close();
+                ecoute_evenement_suppression();
                 console.log("Ajout avec succes");
                 dialog_ajouter.close();
             }
                 break;
         case "En modification":
             if(!ajoute_value_check()){
+
             }else {
                 console.log("modificqtion effectuer");
                 modification();
@@ -57,6 +60,7 @@ enregistrer.addEventListener("click",(e) => {
                 afficher_plants(plants);
                 update_dashboard();
                 ecoute_evenement_modification();
+                ecoute_evenement_suppression();
                 //push filled value into plans object
                 dialog_ajouter.close();
             }

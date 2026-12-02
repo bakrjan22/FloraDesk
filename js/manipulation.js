@@ -1,5 +1,5 @@
 import { etat_du_dialog, modification_pour, plants, set_etat_du_dialog, set_modification_pour } from "./state.js";
-import { ajoute_name,category,exposition,quantity_form,price,image, set_error_ajout, dialog_ajouter, } from "./ui.js";
+import { ajoute_name,category,exposition,quantity_form,price,image, set_error_ajout, dialog_ajouter, afficher_plants, update_dashboard, } from "./ui.js";
 
 export function ajoute() {
     let new_id = plants.length + 1;
@@ -18,7 +18,12 @@ function find_plants_by_id(plant_id){
     let index = plants.findIndex(plant => plant.id === plant_id);
     return [plants[index],index]
 }
-
+export function supprimer(plant_id){
+    console.log(find_plants_by_id(plant_id)[1]);
+    plants.splice(
+        find_plants_by_id(plant_id)[1]
+        ,1);
+}
 export function fill_input(plant_id){
     let edite_for = find_plants_by_id(plant_id);
     dialog_ajouter.showModal();
@@ -51,6 +56,20 @@ export function ecoute_evenement_modification(){
             fill_input(plant.id);
             set_modification_pour(plant.id)
             
+        })
+    })
+}
+export function ecoute_evenement_suppression(){
+    plants.forEach(plant => {
+        let supprimer_button = document.getElementById(plant.id+"sup");
+        supprimer_button.addEventListener("click",() => {
+            console.log(111);
+            
+            supprimer(plant.id);
+            afficher_plants(plants);
+            ecoute_evenement_suppression();
+            ecoute_evenement_modification();
+            update_dashboard();
         })
     })
 }
