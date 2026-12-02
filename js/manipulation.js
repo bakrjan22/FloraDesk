@@ -1,9 +1,10 @@
 import { etat_du_dialog, modification_pour, plants, set_etat_du_dialog, set_modification_pour } from "./state.js";
-import { ajoute_name,category,exposition,quantity_form,price,image, set_error_ajout, dialog_ajouter, afficher_plants, update_dashboard, } from "./ui.js";
+import { ajoute_name,category,exposition,quantity_form,price,image, set_error_ajout, dialog_ajouter, afficher_plants, update_dashboard, validation_action, } from "./ui.js";
 
 export function ajoute() {
     let new_id = plants.length + 1;
     let forma = "plt-"+new_id;
+    
     plants.push({
         id:forma,
         name:ajoute_name.value,
@@ -11,8 +12,10 @@ export function ajoute() {
         exposition:exposition.value,
         quantity:Number(quantity_form.value),
         price:Number(price.value),
-        image:image.value,
-    })
+        image:image.value ? image.value : "../assets/img/nopic.png",
+    });
+    console.log(image.value);
+    
 }
 function find_plants_by_id(plant_id){
     let index = plants.findIndex(plant => plant.id === plant_id);
@@ -64,12 +67,13 @@ export function ecoute_evenement_suppression(){
         let supprimer_button = document.getElementById(plant.id+"sup");
         supprimer_button.addEventListener("click",() => {
             console.log(111);
-            
-            supprimer(plant.id);
+            validation_action(() => {
+                supprimer(plant.id);
             afficher_plants(plants);
             ecoute_evenement_suppression();
             ecoute_evenement_modification();
             update_dashboard();
+            })
         })
     })
 }

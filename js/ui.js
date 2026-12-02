@@ -18,6 +18,14 @@ export const image = document.getElementById("image");
 export const enregistrer = document.getElementById("enregistrer");
 export const error_ajout = document.getElementById("error_ajout");
 
+//validation
+export const dialog_validation = document.getElementById("dialog-validation");
+export const ok_button = document.getElementById("ok");
+export const non_button = document.getElementById("non")
+
+let action_en_attente = null;
+
+
 export function clear_inputs(){
     ajoute_name.value = "";
     category.value = "";
@@ -30,6 +38,22 @@ export function set_error_ajout(error){
     error_ajout.style.visibility = "visible";
     error_ajout.textContent = error;
 }
+ok_button.addEventListener("click", () => {
+    if (action_en_attente) action_en_attente();
+    dialog_validation.close();
+    dialog_ajouter.close();
+});
+
+non_button.addEventListener("click", () => {
+    clear_inputs();
+    dialog_validation.close();
+    dialog_ajouter.close();
+});
+
+export function validation_action(action) {
+    action_en_attente = action;
+    dialog_validation.showModal();
+}
 export async function update_dashboard() {
     let ref = 0;
     const total = plants.reduce((sum, plant) => sum + plant.price * plant.quantity, 0);
@@ -37,12 +61,12 @@ export async function update_dashboard() {
     for(let i = 0; i < plants.length;i++){
         if(plants[i].quantity > 0){
             ref++;
+            q += plants[i].quantity;
         }
-        q += plants[i].quantity;
     }
     
     referance.textContent = ref;
-    quantity.textContent = plants.length;
+    quantity.textContent = q;
     valeur.textContent = total + " DH";
 }
 export async function afficher_plants(plants){

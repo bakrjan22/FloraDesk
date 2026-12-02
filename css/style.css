@@ -179,6 +179,7 @@ section {
   border-radius: 30px;
   border: 1px solid rgb(197, 197, 197);
 }
+
 .plant-form {
   display: grid;
   grid-template-columns: 1fr;
@@ -257,7 +258,7 @@ section {
     font-size: 18px;
     font-weight: bold;
     cursor: pointer;
-    border: 1px solid#5aa469 ;
+    border: 1px solid #5aa469;
     scale: 0.8;
     transition: 0.3s;
 }
@@ -273,4 +274,39 @@ section {
     display: flex;
     justify-content: center;
     visibility: hidden;
+}
+.dialog-validation {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+
+    border-radius: 30px;
+    border: 1px solid rgb(197, 197, 197);
+}
+.button-validation {
+  display: flex;
+  text-align: center;
+  justify-content: center;
+  gap: 100px;
+}
+.button-validation button {
+    background: #5aa469;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 50px;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    border: 1px solid #5aa469;
+    scale: 0.8;
+    transition: 0.3s;
+}
+.button-validation button:hover {
+    background-color: white;
+    color: #5aa469;
+    border: 1px solid#5aa469 ;
 }

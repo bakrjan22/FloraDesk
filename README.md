@@ -14,7 +14,7 @@ Mercredi (J3) : modification et suppression
 
 Modification (pré-remplissage, mise à jour du state et du DOM), suppression avec confirmation.
 Fais le localStorage dès maintenant : c'est une ligne de sauvegarde à chaque changement du state. C'est plus facile de l'intégrer ici qu'à la fin.
-Termine la journée en testant le scénario CRUD (Menthe Verte, stock à 4, suppression).
+Termine la journée en testant le scénario CRUD (Menthe Verte, stock à 4, suppression). 
 
 Jeudi (J4) : API météo, recherche, filtre, tri
 
