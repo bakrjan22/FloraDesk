@@ -1,14 +1,20 @@
 import { quantity, referance, valeur } from "./ui.js";
 
 export let plants = [];
-
+export let etat_du_dialog = "En Ajout"; // || "En modification" ceci permet de savoir si on est en mode ajout ou en mode modification.
+export let modification_pour = "";
 export let config_filtre = {
     recherche:"",
     category:"",
     trie_par:"",
 };
 //Function qui modifie les etats
-
+export function set_etat_du_dialog(nouvel_etat) {
+    etat_du_dialog = nouvel_etat;
+}
+export function set_modification_pour(nouvel_etat) {
+    modification_pour = nouvel_etat;
+}
 export async function get_plants() {
     try {
         let responce = await fetch('../data/plants.json');

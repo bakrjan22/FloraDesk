@@ -8,7 +8,6 @@ export const ajoute_plants = document.getElementById("ajoute_plants");
 export const dialog_annuler = document.getElementById("annuler");
 export const quantity = document.getElementById("Quantité");
 
-
 //form
 export const ajoute_name = document.getElementById("name");
 export const category = document.getElementById("category");
@@ -31,7 +30,6 @@ export function set_error_ajout(error){
     error_ajout.style.visibility = "visible";
     error_ajout.textContent = error;
 }
-
 export async function update_dashboard() {
     let ref = 0;
     const total = plants.reduce((sum, plant) => sum + plant.price * plant.quantity, 0);
@@ -102,7 +100,7 @@ export async function afficher_plants(plants){
         
         icon_sup.className = "fa-solid fa-trash"
         icon_sup.style.color = "#e5534b";
-         btn_supprimer.appendChild(icon_sup);
+        btn_supprimer.appendChild(icon_sup);
 
         btn_supprimer.id = plant.id;
 

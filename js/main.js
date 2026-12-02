@@ -1,5 +1,5 @@
-import { ajoute } from "./manipulation.js";
-import { get_plants, plants } from "./state.js";
+import { ajoute, ecoute_evenement_modification, modification } from "./manipulation.js";
+import { etat_du_dialog, get_plants, plants, set_etat_du_dialog } from "./state.js";
 import { afficher_plants, ajoute_plants, clear_inputs, dialog_ajouter, dialog_annuler, enregistrer, set_error_ajout, update_dashboard } from "./ui.js";
 import { ajoute_value_check } from "./validation.js";
 
@@ -8,15 +8,13 @@ import { ajoute_value_check } from "./validation.js";
 async function start() {
     await get_plants();
     await update_dashboard();
-    await afficher_plants(plants)
+    await afficher_plants(plants);
+    ecoute_evenement_modification();
     console.log(plants);
     
 }
 
 await start();
-//-Manipulation
-
-
 
 //-Event listener-//
 
@@ -30,20 +28,40 @@ ajoute_plants.addEventListener("click",() => {
 dialog_annuler.addEventListener("click",() => {
     error_ajout.style.visibility = "hidden";
     dialog_ajouter.close();
+    set_etat_du_dialog("En Ajout");
 });
 enregistrer.addEventListener("click",(e) => {
     e.preventDefault();
-    if(!ajoute_value_check()){
+    switch(etat_du_dialog){
+        case "En Ajout":
+            if(!ajoute_value_check()){
+
+            }else{
+                error_ajout.style.visibility = "hidden";
+                ajoute();
+                clear_inputs();
+                afficher_plants(plants);
+                update_dashboard();
+                ecoute_evenement_modification();
+                //dialog_ajouter.close();
+                console.log("Ajout avec succes");
+                dialog_ajouter.close();
+            }
+                break;
+        case "En modification":
+            if(!ajoute_value_check()){
+            }else {
+                console.log("modificqtion effectuer");
+                modification();
+                clear_inputs();
+                afficher_plants(plants);
+                update_dashboard();
+                ecoute_evenement_modification();
+                //push filled value into plans object
+                dialog_ajouter.close();
+            }
+            break;
+        }
         
-    }else{
-        error_ajout.style.visibility = "hidden";
-        ajoute();
-        clear_inputs();
-        afficher_plants(plants);
-        update_dashboard();
-        dialog_ajouter.close();
-        console.log("Ajout avec succes");
-        
-    }
     
 })
