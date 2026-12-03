@@ -1,8 +1,20 @@
-import { etat_du_dialog, modification_pour, plants, set_etat_du_dialog, set_modification_pour } from "./state.js";
+import { config_filtre, etat_du_dialog, modification_pour, plants, set_etat_du_dialog, set_modification_pour } from "./state.js";
 import { ajoute_name,category,exposition,quantity_form,price,image, set_error_ajout, dialog_ajouter, afficher_plants, update_dashboard, validation_action, } from "./ui.js";
 
+
+function id_existe(id) {
+    for (let i = 0; i < plants.length; i++) {
+        if (plants[i].id === id) {
+            return true;
+        }
+    }
+    return false;
+}
 export function ajoute() {
     let new_id = plants.length + 1;
+    while (id_existe("plt-" + new_id)) {
+        new_id++;
+    }
     let forma = "plt-"+new_id;
     
     plants.push({
@@ -22,10 +34,9 @@ function find_plants_by_id(plant_id){
     return [plants[index],index]
 }
 export function supprimer(plant_id){
-    console.log(find_plants_by_id(plant_id)[1]);
-    plants.splice(
-        find_plants_by_id(plant_id)[1]
-        ,1);
+    let index = find_plants_by_id(plant_id)[1];
+    if(index === -1){return};
+    plants.splice(index,1);
 }
 export function fill_input(plant_id){
     let edite_for = find_plants_by_id(plant_id);
@@ -37,6 +48,7 @@ export function fill_input(plant_id){
     price.value = edite_for[0].price;
     image.value = edite_for[0].image;
 }
+//Fix
 export function modification() {
     let replace_by_index = find_plants_by_id(modification_pour)[1];
     console.log(replace_by_index);
@@ -48,11 +60,11 @@ export function modification() {
         exposition:exposition.value,
         quantity:Number(quantity_form.value),
         price:Number(price.value),
-        image:image.value,
+        image:image.value ? image.value : "../assets/img/nopic.png",
     }
 }
-export function ecoute_evenement_modification(){
-    plants.forEach(plant => {
+export function ecoute_evenement_modification(plants_afficher){
+    plants_afficher.forEach(plant => {
         let modification_button = document.getElementById(plant.id);
         modification_button.addEventListener("click",() => {
             set_etat_du_dialog("En modification");
@@ -62,18 +74,46 @@ export function ecoute_evenement_modification(){
         })
     })
 }
-export function ecoute_evenement_suppression(){
-    plants.forEach(plant => {
+export function ecoute_evenement_suppression(plants_afficher){
+    plants_afficher.forEach(plant => {
         let supprimer_button = document.getElementById(plant.id+"sup");
         supprimer_button.addEventListener("click",() => {
             console.log(111);
             validation_action(() => {
                 supprimer(plant.id);
-            afficher_plants(plants);
-            ecoute_evenement_suppression();
-            ecoute_evenement_modification();
-            update_dashboard();
+                const visibles = afficher_plants(plants);        // ← plants, pas plants_afficher
+                ecoute_evenement_suppression(visibles);
+                ecoute_evenement_modification(visibles);
+                update_dashboard();
             })
         })
     })
+}
+export function filtrage(plants) {
+    const recherche = config_filtre.recherche.trim().toLowerCase();
+    const categorie = config_filtre.category;
+    const trie_par = config_filtre.trie_par;
+
+    let plants_ = plants.filter(plant => plant.name.toLowerCase().includes(recherche))
+
+    if(categorie !== ""){
+        plants_ = plants_.filter(plant => plant.category === categorie);
+    }
+    if(trie_par !== ""){
+        switch(trie_par){
+            case "name-asc":
+              plants_ = plants_.sort((a,b) => a.name.localeCompare(b.name));
+            break;
+            case "name-desc":
+              plants_ = plants_.sort((a,b) => b.name.localeCompare(a.name));
+            break;
+            case "price-asc":
+              plants_ = plants_.sort((a,b) => a.price - b.price);
+            break;
+            case "price-desc":
+              plants_ = plants_.sort((a,b) => b.price - a.price);
+            break;
+        }
+    }
+    return plants_;
 }

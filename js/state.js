@@ -1,4 +1,4 @@
-import { quantity, referance, valeur } from "./ui.js";
+import { afficher_plants, quantity, referance, valeur } from "./ui.js";
 
 export let plants = [];
 export let etat_du_dialog = "En Ajout"; // || "En modification" ceci permet de savoir si on est en mode ajout ou en mode modification.
@@ -11,6 +11,7 @@ export let config_filtre = {
 
     fill_recherche(val){
         this.recherche = val;
+        
     },
     fill_category(val){
         this.category = val;

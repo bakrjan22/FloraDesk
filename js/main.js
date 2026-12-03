@@ -1,16 +1,26 @@
 import { ajoute, ecoute_evenement_modification, ecoute_evenement_suppression, modification } from "./manipulation.js";
 import { etat_du_dialog, get_plants, plants, set_etat_du_dialog } from "./state.js";
-import { afficher_plants, ajoute_plants, clear_inputs, dialog_ajouter, dialog_annuler, enregistrer, set_error_ajout, update_dashboard, validation_action } from "./ui.js";
+import { afficher_plants, ajoute_plants, clear_inputs, dialog_ajouter, dialog_annuler, enregistrer, error_ajout, referance, set_error_ajout, update_dashboard, validation_action } from "./ui.js";
 import { ajoute_value_check, ecoute_validation_temps_reel, reset_errors } from "./validation.js";
 
 
+function rafraichir(){
+    const visibles = afficher_plants(plants);
+    init_listeners(visibles);
+    update_dashboard();
+}
+
+export function init_listeners(plants_afficher){
+    ecoute_evenement_modification(plants_afficher);
+    ecoute_evenement_suppression(plants_afficher);
+}
 
 async function start() {
     await get_plants();
     await update_dashboard();
-    await afficher_plants(plants);
-    ecoute_evenement_modification();
-    ecoute_evenement_suppression();
+    afficher_plants(plants);
+    ecoute_evenement_modification(plants);
+    ecoute_evenement_suppression(plants);
     ecoute_validation_temps_reel();
     console.log(plants);
 }
@@ -24,6 +34,9 @@ await start();
 
 //Event Dialog ajoute plants
 ajoute_plants.addEventListener("click",() => {
+    set_etat_du_dialog("En Ajout");
+    clear_inputs();
+    reset_errors();
     dialog_ajouter.showModal();
 });
 dialog_annuler.addEventListener("click",() => {
@@ -44,10 +57,7 @@ enregistrer.addEventListener("click",(e) => {
                 validation_action(() => {
                     ajoute();
                     clear_inputs();
-                    afficher_plants(plants);
-                    update_dashboard();
-                    ecoute_evenement_modification();
-                    ecoute_evenement_suppression();
+                    rafraichir();
                     console.log("Ajout avec succes");
                     dialog_ajouter.close();
                 });
@@ -61,11 +71,8 @@ enregistrer.addEventListener("click",(e) => {
                 validation_action(() => {
                     modification();
                     clear_inputs();
-                    afficher_plants(plants);
-                    update_dashboard();
-                    ecoute_evenement_modification();
-                    ecoute_evenement_suppression();
-                    //push filled value into plans object
+                    rafraichir();
+                    set_etat_du_dialog("En Ajout");
                     dialog_ajouter.close();
                 })
             }

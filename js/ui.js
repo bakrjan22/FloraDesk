@@ -1,3 +1,5 @@
+import { init_listeners } from "./main.js";
+import { filtrage } from "./manipulation.js";
 import { config_filtre, plants } from "./state.js";
 
 export const referance = document.getElementById("Références");
@@ -28,14 +30,22 @@ const search = document.getElementById("search");
 const filter_category = document.getElementById("filter-category");
 const sort = document.getElementById("sort");
 
-search.addEventListener('keyup',() => {
+search.addEventListener('keyup', () => {
     config_filtre.fill_recherche(search.value);
+    const visibles = afficher_plants(plants);
+    init_listeners(visibles);
 })
 filter_category.addEventListener("change",() => {
     config_filtre.fill_category(filter_category.value);
+    const visibles = afficher_plants(plants);    
+    init_listeners(visibles);
 })
 sort.addEventListener("change",() => {
     config_filtre.fill_trie_par(sort.value);
+    const visibles = afficher_plants(plants);
+        console.log(config_filtre.trie_par);
+
+    init_listeners(visibles);
 })
 let action_en_attente = null;
 
@@ -84,11 +94,11 @@ export async function update_dashboard() {
     quantity.textContent = q;
     valeur.textContent = total + " DH";
 }
-export async function afficher_plants(plants){
+export function afficher_plants(plants){
     card_container.textContent = "";
     //ajoute du systeme de trie ici via config,
-    
-    plants.forEach(plant => {
+    let plants_ = filtrage(plants);
+    plants_.forEach(plant => {
         const card_plants = document.createElement("article");
         card_plants.className = "card-plantes";
         const card_info = document.createElement("div");
@@ -157,4 +167,5 @@ export async function afficher_plants(plants){
         card_plants.append(card_info, card_image);
         card_container.append(card_plants);
     });
+    return plants_;
 }
