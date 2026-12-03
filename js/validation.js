@@ -1,4 +1,4 @@
-import { ajoute_name,category,exposition,quantity_form,price,image, set_error_ajout, } from "./ui.js";
+import { ajoute_name,category,exposition,quantity_form,price,image, set_error_ajout, nom_scientific } from "./ui.js";
 
 function is_number_only(string,exclue = "") {
     if (string === "") return false;
@@ -28,6 +28,12 @@ function set_error(champ, message) {
 function regle_nom() {
     const v = ajoute_name.value.trim();
     if(v === "") return "Veuillez saisir le Nom";
+    if(v.length < 2) return "Minimum 2 caractères";
+    return "";
+}
+function regle_nom_scien() {
+    const v = nom_scientific.value.trim();
+    if(v === "") return "Veuillez saisir le Nom Scientific";
     if(v.length < 2) return "Minimum 2 caractères";
     return "";
 }
@@ -63,7 +69,7 @@ function regle_prix() {
 }
 function regle_image() {
     const v = image.value.trim();
-    if (v === "") return "";                       // optionnelle
+    if (v === "") return "";
     return /^https?:\/\/.+\..+/.test(v) ? "" : "URL invalide";
 }
 function verifier_champ(champ, regle) {
@@ -75,6 +81,7 @@ export function ajoute_value_check() {
     let valide = true;
 
     if (!verifier_champ(ajoute_name, regle_nom)) valide = false;
+    if (!verifier_champ(nom_scientific, regle_nom_scien)) valide = false;
     if (!verifier_champ(category, regle_categorie)) valide = false;
     if (!verifier_champ(exposition, regle_exposition)) valide = false;
     if (!verifier_champ(quantity_form, regle_quantite)) valide = false;
@@ -89,8 +96,9 @@ export function ecoute_validation_temps_reel() {
     quantity_form.addEventListener("input", () => verifier_champ(quantity_form, regle_quantite));
     price.addEventListener("input", () => verifier_champ(price, regle_prix));
     image.addEventListener("input", () => verifier_champ(image, regle_image));
+    nom_scientific.addEventListener("input", () => verifier_champ(nom_scientific, regle_nom_scien));
 }
 export function reset_errors() {
-    [ajoute_name, category, exposition, quantity_form, price, image]
+    [ajoute_name, category, exposition, quantity_form, price, image,nom_scientific]
         .forEach(champ => set_error(champ, ""));
 }

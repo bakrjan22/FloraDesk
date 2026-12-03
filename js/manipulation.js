@@ -1,5 +1,5 @@
 import { config_filtre, etat_du_dialog, modification_pour, plants, set_etat_du_dialog, set_modification_pour } from "./state.js";
-import { ajoute_name,category,exposition,quantity_form,price,image, set_error_ajout, dialog_ajouter, afficher_plants, update_dashboard, validation_action, } from "./ui.js";
+import { ajoute_name,category,exposition,quantity_form,price,image, set_error_ajout, dialog_ajouter, afficher_plants, update_dashboard, validation_action, nom_scientific, } from "./ui.js";
 
 
 function id_existe(id) {
@@ -20,6 +20,7 @@ export function ajoute() {
     plants.push({
         id:forma,
         name:ajoute_name.value,
+        scientificName:nom_scientific.value,
         category:category.value,
         exposition:exposition.value,
         quantity:Number(quantity_form.value),
@@ -47,6 +48,7 @@ export function fill_input(plant_id){
     quantity_form.value = edite_for[0].quantity;
     price.value = edite_for[0].price;
     image.value = edite_for[0].image;
+    nom_scientific.value = edite_for[0].scientificName;
 }
 //Fix
 export function modification() {
@@ -60,6 +62,7 @@ export function modification() {
         exposition:exposition.value,
         quantity:Number(quantity_form.value),
         price:Number(price.value),
+        scientificName:nom_scientific.value,
         image:image.value ? image.value : "../assets/img/nopic.png",
     }
 }
@@ -81,7 +84,7 @@ export function ecoute_evenement_suppression(plants_afficher){
             console.log(111);
             validation_action(() => {
                 supprimer(plant.id);
-                const visibles = afficher_plants(plants);        // ← plants, pas plants_afficher
+                const visibles = afficher_plants(plants);
                 ecoute_evenement_suppression(visibles);
                 ecoute_evenement_modification(visibles);
                 update_dashboard();
@@ -94,8 +97,8 @@ export function filtrage(plants) {
     const categorie = config_filtre.category;
     const trie_par = config_filtre.trie_par;
 
-    let plants_ = plants.filter(plant => plant.name.toLowerCase().includes(recherche))
-
+    let plants_ = plants.filter(plant => plant.name.toLowerCase().includes(recherche) || plant.scientificName.toLowerCase().includes(recherche) )
+    
     if(categorie !== ""){
         plants_ = plants_.filter(plant => plant.category === categorie);
     }
@@ -112,6 +115,12 @@ export function filtrage(plants) {
             break;
             case "price-desc":
               plants_ = plants_.sort((a,b) => b.price - a.price);
+            break;
+            case "qty-asc":
+              plants_ = plants_.sort((a,b) => a.quantity - b.quantity);
+            break;
+            case "qty-desc":
+              plants_ = plants_.sort((a,b) => b.quantity - a.quantity);
             break;
         }
     }

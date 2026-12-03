@@ -9,7 +9,7 @@ export const dialog_ajouter = document.getElementById("dialog-ajouter");
 export const ajoute_plants = document.getElementById("ajoute_plants");
 export const dialog_annuler = document.getElementById("annuler");
 export const quantity = document.getElementById("Quantité");
-
+export const critique_kpi = document.getElementById("critique_kpi");
 //form
 export const ajoute_name = document.getElementById("name");
 export const category = document.getElementById("category");
@@ -19,7 +19,8 @@ export const price = document.getElementById("price");
 export const image = document.getElementById("image");
 export const enregistrer = document.getElementById("enregistrer");
 export const error_ajout = document.getElementById("error_ajout");
-
+export const nom_scientific = document.getElementById("nom-scientific");
+export const scientific_error = document.getElementById("scientific-error");
 //validation
 export const dialog_validation = document.getElementById("dialog-validation");
 export const ok_button = document.getElementById("ok");
@@ -58,6 +59,7 @@ export function clear_inputs(){
     quantity_form.value = "";
     price.value = "";
     image.value = "";
+    nom_scientific.value = "";
 }
 export function set_error_ajout(error){
     error_ajout.style.visibility = "visible";
@@ -83,15 +85,20 @@ export async function update_dashboard() {
     let ref = 0;
     const total = plants.reduce((sum, plant) => sum + plant.price * plant.quantity, 0);
     let q = 0;
+    let critique = 0;
     for(let i = 0; i < plants.length;i++){
         if(plants[i].quantity > 0){
             ref++;
             q += plants[i].quantity;
         }
+        if(plants[i].quantity < 5){
+            critique++;
+        }
     }
     
     referance.textContent = ref;
     quantity.textContent = q;
+    critique_kpi.textContent = "Critique " + critique;
     valeur.textContent = total + " DH";
 }
 export function afficher_plants(plants){
@@ -113,7 +120,9 @@ export function afficher_plants(plants){
         infos.append(
             plant.category,
             document.createElement("br"),
-            `${plant.quantity} unités · ${plant.price} DH`
+            `${plant.quantity} unités · ${plant.price} DH`,
+            document.createElement("br"),
+            `${plant.scientificName}`,
         );
 
         card_info.append(nom, infos);

@@ -56,6 +56,12 @@
     </div>
 
     <div class="field">
+      <label for="nom-scientific">Nom Scientific</label>
+      <input id="nom-scientific" type="text" placeholder="Hydrangea macrophylla"/>
+      <span id="nom-scientific-error" class="error"></span>
+    </div>
+
+    <div class="field">
       <label for="exposition">Exposition</label>
       <select id="exposition">
         <option value="">Choisir...</option>
@@ -93,7 +99,10 @@
   </form>
 </dialog>
     <section>
-        <h2>Tableau de bord</h2>
+        <div style="display: flex;justify-content: space-between;">
+          <h2 style="padding: 10px;">Tableau de bord</h2>
+          <h2 class="Critique_title" id="critique_kpi">Critique 12</h2>
+        </div>
         <div class="kpi-dashboard">
             <div class="card"><p>Références</p><p class="big" id="Références">0</p></div>
             <div class="card"><p>Quantité totale</p><p class="big" id="Quantité">0</p></div>

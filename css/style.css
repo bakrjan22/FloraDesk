@@ -310,3 +310,9 @@ section {
     color: #5aa469;
     border: 1px solid#5aa469 ;
 }
+.Critique_title {
+  background-color: rgb(234, 121, 121);
+  padding: 10px;
+  border-radius: 50px;
+  color: white;
+}
