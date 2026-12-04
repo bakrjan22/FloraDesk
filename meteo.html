@@ -8,8 +8,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Isometra&family=Varela+Round&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/axios@<x.x.x>/dist/axios.min.js"></script>
-    <script src="./js/api.js" type="module"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="./js/meteo.js" type="module"></script>
 </head>
 <body>
     <header class="WebSite-Header">
@@ -22,9 +22,11 @@
 <section>
     <h1>Verifier la Meteo</h1>
     <div class="box-recherche">
-        <input type="text" placeholder="Casablanca">
-        <button>Rechercher</button>
-    </div>       
+        <input type="text" id="recheche-meteo" placeholder="Casablanca">
+    </div>
+    <div class="temp-rechercher" id="temp-rechercher">
+        
+    </div>  
 </section>
 </body>
 </html>

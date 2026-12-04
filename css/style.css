@@ -316,3 +316,18 @@ section {
   border-radius: 50px;
   color: white;
 }
+.box-info {
+  display: flex;
+  gap: 10px;
+}
+.box-meteo-info {
+  border: 1px solid #ccc;
+  padding: 15px;
+  margin-top: 0px;
+  margin-bottom: 0px;
+  border-radius: 10px;
+}
+.box-meteo-info h5,
+.box-meteo-info h6 {
+    margin: 0;
+}

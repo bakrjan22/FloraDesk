@@ -10,6 +10,7 @@ function rafraichir(){
     update_dashboard();
 }
 
+//Set les event listner sur les button des plants afficher via leur id, cette fonction sert a etre sur que les button dune plants on bien des evenement lister
 export function init_listeners(plants_afficher){
     ecoute_evenement_modification(plants_afficher);
     ecoute_evenement_suppression(plants_afficher);
