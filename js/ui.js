@@ -105,6 +105,10 @@ export function afficher_plants(plants){
     card_container.textContent = "";
     //ajoute du systeme de trie ici via config,
     let plants_ = filtrage(plants);
+
+    //gestion etat vide a fair
+    
+
     plants_.forEach(plant => {
         const card_plants = document.createElement("article");
         card_plants.className = "card-plantes";
