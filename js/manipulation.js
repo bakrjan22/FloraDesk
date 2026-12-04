@@ -96,7 +96,7 @@ export function filtrage(plants) {
     const recherche = config_filtre.recherche.trim().toLowerCase();
     const categorie = config_filtre.category;
     const trie_par = config_filtre.trie_par;
-
+    
     let plants_ = plants.filter(plant => plant.name.toLowerCase().includes(recherche) || plant.scientificName.toLowerCase().includes(recherche) )
     
     if(categorie !== ""){

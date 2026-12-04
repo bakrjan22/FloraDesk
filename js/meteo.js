@@ -11,8 +11,6 @@ export async function get_geocoding(ville){
         let response = await axios.get(GEO_URL,{
             params:{name:ville,count:1,language:"fr",countryCode:"MA"}
         });
-       // console.log(response.data.results[0]);
-        
         return response.data.results[0]; 
     }catch(err){
         return "Aucun resultat trouver";
@@ -95,41 +93,46 @@ wind_speed_10m
 6.9
 */
 async function afficher_meteo(geo_result){
-    console.log(geo_result);
-    
-    temp_rechercher.textContent = "";
-    if(recheche_meteo.value === ""){
-        temp_rechercher.textContent = "";
-        return 0;
+    temp_rechercher.innerHTML = "";
+
+    if (recheche_meteo.value === "") {
+        return;
     }
-    if(geo_result === "Aucun resultat trouver"){
-        let title = document.createElement("h2");
-        title.textContent = geo_result;
-        temp_rechercher.append(title);
-        return 0;
-    }else {
-        let title = document.createElement("h2");
-        title.textContent = "Meteo Actuelle pour " + geo_result.name;
-        temp_rechercher.append(title);
-        let meteo = await get_meteo(geo_result.latitude,geo_result.longitude);        
-        let meteo_html = `
-        <h2>Meteo Actuelle pour ${geo_result.name}</h2>
+
+    if (geo_result === "Aucun resultat trouver") {
+        temp_rechercher.innerHTML = `<h2>${geo_result}</h2>`;
+        return;
+    }
+
+    temp_rechercher.innerHTML = `
+        <h2>Chargement ...</h2>
         <div class="meteo-info">
-            <h3>${meteo.temperature_2m} °C ${meteo_icon(meteo.weather_code)}</h3>
             <div class="box-info">
                 <div class="box-meteo-info">
-                    <h5> 🍃 Vent</h5>
-                    <h6>${meteo.wind_speed_10m} km/h</h6>
-                </div>
-                <div class="box-meteo-info">
-                    <h5> 💧 Précipitations</h5>
-                    <h6>${meteo.precipitation} mm</h6>
+                    <i class="loading fa-solid fa-circle-notch" style="color: rgb(113, 113, 113);"></i>
                 </div>
             </div>
         </div>`;
-        temp_rechercher.innerHTML = meteo_html;
-    }
 
+    try {
+        let meteo = await get_meteo(geo_result.latitude,geo_result.longitude);
+        temp_rechercher.innerHTML = `
+            <h2>Meteo Actuelle pour ${geo_result.name}</h2>
+            <div class="meteo-info">
+                <h3>${meteo.temperature_2m} °C ${meteo_icon(meteo.weather_code)}</h3>
+                <div class="box-info">
+                    <div class="box-meteo-info">
+                        <h5>🍃 Vent</h5>
+                        <h6>${meteo.wind_speed_10m} km/h</h6>
+                    </div>
+                    <div class="box-meteo-info">
+                        <h5>💧 Précipitations</h5>
+                        <h6>${meteo.precipitation} mm</h6>
+                    </div>
+                </div>`
+    }catch(err){
+        temp_rechercher.innerHTML = `<h2>Erreur lors du chargement</h2>`;
+    }
 }
 //evenement
 recheche_meteo.addEventListener("keyup", async () => {

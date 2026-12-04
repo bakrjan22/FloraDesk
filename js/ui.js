@@ -50,6 +50,8 @@ sort.addEventListener("change",() => {
 })
 let action_en_attente = null;
 
+console.log(1);
+
 
 
 export function clear_inputs(){
@@ -82,22 +84,29 @@ export function validation_action(action) {
     dialog_validation.showModal();
 }
 export async function update_dashboard() {
-    let ref = 0;
     const total = plants.reduce((sum, plant) => sum + plant.price * plant.quantity, 0);
-    let q = 0;
-    let critique = 0;
-    for(let i = 0; i < plants.length;i++){
-        if(plants[i].quantity > 0){
-            ref++;
-            q += plants[i].quantity;
+    const critique = plants.reduce((sum,plant)=> {
+        if(plant.quantity < 5){
+            return sum + 1;
         }
-        if(plants[i].quantity < 5){
-            critique++;
+        return sum
+    },0);
+
+    const ref = plants.reduce((sum,plant)=> {
+        if(plant.quantity > 0){
+            return sum + 1;
         }
-    }
-    
+        return sum
+    },0);
+
+    const quantite = plants.reduce((sum,plant)=> {
+        if(plant.quantity > 0){
+            return sum + plant.quantity;
+        }
+        return sum
+    },0);
     referance.textContent = ref;
-    quantity.textContent = q;
+    quantity.textContent = quantite;
     critique_kpi.textContent = "Critique " + critique;
     valeur.textContent = total + " DH";
 }
