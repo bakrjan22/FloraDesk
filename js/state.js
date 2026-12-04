@@ -32,7 +32,7 @@ export function set_modification_pour(nouvel_etat) {
 }
 export async function get_plants() {
     try {
-        let responce = await fetch('../data/plants.json');
+        let responce = await fetch('./data/plants.json');
         let obj = await responce.json();
         plants = obj.plants;
     }catch(err){
