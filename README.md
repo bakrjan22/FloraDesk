@@ -201,7 +201,7 @@ Suivi du projet : [Tableau Jira / GitHub Projects](https://i.postimg.cc/65XFG9Rz
 
 ## Test
 
-![Github Pages](https://bakrjan22.github.io/FloraDesk/))
+[Github Pages](https://bakrjan22.github.io/FloraDesk/)
 
 ## 👤 Auteur
 
